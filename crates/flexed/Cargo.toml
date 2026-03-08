@@ -2,3 +2,10 @@
 name = "flexed"
 version = "0.1.0"
 edition = "2021"
+
+[[bin]]
+name = "flexed"
+path = "main.rs"
+
+[dependencies]
+flexed-app = { path = "../flexed-app" }
