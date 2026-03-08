@@ -8,3 +8,7 @@ path = "flexed_app.rs"
 
 [dependencies]
 flexed-plugin-api = { path = "../plugin-api" }
+gpui.workspace = true
+
+[dev-dependencies]
+gpui = { workspace = true, features = ["test-support"] }

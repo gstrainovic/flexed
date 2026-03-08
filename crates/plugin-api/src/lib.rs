@@ -1,31 +1,22 @@
+use gpui::App;
+
 pub trait Plugin: 'static {
     fn build(&self, app: &mut FlexedApp);
 }
 
-pub struct FlexedApp {
-    plugins: Vec<Box<dyn Plugin>>,
+pub struct FlexedApp<'a> {
+    pub cx: &'a mut App,
 }
 
-impl FlexedApp {
-    pub fn new() -> Self {
-        Self {
-            plugins: Vec::new(),
-        }
+impl<'a> FlexedApp<'a> {
+    pub fn new(cx: &'a mut App) -> Self {
+        Self { cx }
     }
 
-    pub fn add_plugin(&mut self, plugin: impl Plugin + 'static) -> &mut Self {
+    pub fn add_plugin(&mut self, plugin: impl Plugin) -> &mut Self {
         plugin.build(self);
-        self.plugins.push(Box::new(plugin));
         self
     }
 
-    pub fn run(&mut self) {
-        // Stub — will be wired to gpui App in Task 3
-    }
-}
-
-impl Default for FlexedApp {
-    fn default() -> Self {
-        Self::new()
-    }
+    pub fn run(&mut self) {}
 }

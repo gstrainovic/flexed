@@ -4,6 +4,7 @@ pub use flexed_plugin_api::{FlexedApp, Plugin};
 #[cfg(test)]
 mod tests {
     use super::*;
+    use gpui::TestAppContext;
     use std::sync::{Arc, Mutex};
 
     struct TestPlugin {
@@ -22,8 +23,11 @@ mod tests {
         let plugin = TestPlugin {
             called: called.clone(),
         };
-        let mut app = FlexedApp::new();
-        app.add_plugin(plugin);
+        let cx = TestAppContext::single();
+        cx.update(|cx| {
+            let mut app = FlexedApp::new(cx);
+            app.add_plugin(plugin);
+        });
         assert!(*called.lock().unwrap(), "Plugin::build must be called during add_plugin");
     }
 
@@ -32,12 +36,15 @@ mod tests {
         let called1 = Arc::new(Mutex::new(false));
         let called2 = Arc::new(Mutex::new(false));
 
-        let mut app = FlexedApp::new();
-        app.add_plugin(TestPlugin {
-            called: called1.clone(),
-        });
-        app.add_plugin(TestPlugin {
-            called: called2.clone(),
+        let cx = TestAppContext::single();
+        cx.update(|cx| {
+            let mut app = FlexedApp::new(cx);
+            app.add_plugin(TestPlugin {
+                called: called1.clone(),
+            });
+            app.add_plugin(TestPlugin {
+                called: called2.clone(),
+            });
         });
 
         assert!(*called1.lock().unwrap(), "First plugin must be called");

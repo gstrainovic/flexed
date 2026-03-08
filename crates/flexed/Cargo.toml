@@ -9,3 +9,5 @@ path = "main.rs"
 
 [dependencies]
 flexed-app = { path = "../flexed-app" }
+flexed-ui = { path = "../ui" }
+gpui.workspace = true
