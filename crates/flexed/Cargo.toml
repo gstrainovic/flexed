@@ -11,4 +11,6 @@ path = "main.rs"
 flexed-app = { path = "../flexed-app" }
 flexed-ui = { path = "../ui" }
 flexed-editor = { path = "../editor" }
+flexed-file-explorer = { path = "../file-explorer" }
+flexed-plugin-api = { path = "../plugin-api" }
 gpui.workspace = true
