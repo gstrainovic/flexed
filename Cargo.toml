@@ -1,0 +1,15 @@
+[workspace]
+members = [
+    "crates/flexed",
+    "crates/flexed-app",
+    "crates/plugin-api",
+    "crates/ui",
+    "crates/file-explorer",
+    "crates/editor",
+]
+resolver = "2"
+
+[workspace.dependencies]
+anyhow = "1"
+gpui = "0.2.2"
+gpui-component = "0.5.1"

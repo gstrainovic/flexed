@@ -1,0 +1,10 @@
+[package]
+name = "flexed-app"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "flexed_app.rs"
+
+[dependencies]
+anyhow.workspace = true
