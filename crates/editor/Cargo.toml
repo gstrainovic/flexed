@@ -1,4 +1,13 @@
 [package]
-name = "editor"
+name = "flexed-editor"
 version = "0.1.0"
 edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+flexed-app.path = "../flexed-app"
+flexed-ui.path = "../ui"
+gpui.workspace = true
+gpui-component.workspace = true
