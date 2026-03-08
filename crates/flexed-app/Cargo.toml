@@ -7,4 +7,4 @@ edition = "2021"
 path = "flexed_app.rs"
 
 [dependencies]
-anyhow.workspace = true
+flexed-plugin-api = { path = "../plugin-api" }

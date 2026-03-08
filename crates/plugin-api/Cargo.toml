@@ -1,4 +1,4 @@
 [package]
-name = "plugin-api"
+name = "flexed-plugin-api"
 version = "0.1.0"
 edition = "2021"
