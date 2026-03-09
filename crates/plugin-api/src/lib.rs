@@ -42,6 +42,10 @@ impl InMemoryPluginApi {
         }
     }
 
+    pub fn get_api(cx: &App) -> &Self {
+        cx.global::<Self>()
+    }
+
     pub fn add_command(&self, name: &str, handler: Arc<dyn Fn() + Send + Sync>) {
         self.commands
             .lock()
